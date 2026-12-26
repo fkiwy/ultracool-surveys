@@ -8,6 +8,14 @@
 
 Ultracool dwarfs, encompassing the coolest low-mass stars and brown dwarfs, provide valuable insights into low-temperature atmospheres, stellar and substellar evolution, and the population of low-mass objects in the solar neighborhood. Their intrinsically low luminosities make them challenging to detect, particularly at optical wavelengths, leaving a significant population potentially undiscovered.
 
+### About the Researcher
+
+Frank Kiwy is an independent astronomical researcher based in Luxembourg, with a professional background in software development and a longstanding interest in astronomy. His research grew out of participation in NASA's [Backyard Worlds: Planet 9](https://science.nasa.gov/citizen-science/backyard-worlds-planet-9/) citizen science project.
+
+His work focuses on the discovery and characterization of ultracool dwarfs, particularly late-T and Y dwarfs, using large astronomical surveys, astrometry, photometry and spectroscopy. He develops open-source tools for astronomical data retrieval, cross-matching and analysis.
+
+[ORCID](https://orcid.org/0000-0001-8662-1622) · [GitHub](https://github.com/fkiwy) · [NASA citizen scientist profile](https://science.nasa.gov/people/frank-kiwy/)
+
 ### Research Highlights
 
 <div class="research-highlights">
