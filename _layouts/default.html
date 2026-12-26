@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="{{ site.lang | default: 'en' }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  {% seo %}
+  <meta name="theme-color" content="#ffffff">
+  <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
+</head>
+<body id="top">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+    <nav class="site-nav shell" aria-label="Main navigation">
+      <ul class="section-nav">
+        <li><a href="#about-the-project">About</a></li>
+        <li><a href="#research-highlights">Highlights</a></li>
+        <li><a href="#selected-publications">Publications</a></li>
+        <li><a href="#scientific-objectives">Objectives</a></li>
+        <li><a href="#astronomical-surveys">Surveys</a></li>
+        <li><a href="#open-science-and-research-resources">Open science</a></li>
+        <li><a href="#research-software">Software</a></li>
+        <li><a href="#research-vision">Vision</a></li>
+      </ul>
+      <a class="repo-link" href="https://github.com/fkiwy/ultracool-surveys">GitHub <span aria-hidden="true">↗</span></a>
+    </nav>
+  </header>
+
+  <main id="main-content" class="shell" tabindex="-1">
+    <h1 class="visually-hidden">{{ site.title | escape }}</h1>
+    <article class="project-content">
+      {{ content }}
+    </article>
+  </main>
+
+  <footer class="site-footer shell">
+    <span>{{ site.title | escape }} · Luxembourg</span>
+    <a href="#top">Back to top ↑</a>
+  </footer>
+</body>
+</html>

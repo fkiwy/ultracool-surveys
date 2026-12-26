@@ -1,0 +1,16 @@
+title: The Ultracool Surveys
+description: >-
+  Independent astronomical research based in Luxembourg, dedicated to the
+  discovery and characterization of ultracool dwarfs through large-scale
+  astronomical surveys.
+url: "https://fkiwy.github.io"
+baseurl: "/ultracool-surveys"
+lang: en
+markdown: kramdown
+kramdown:
+  auto_ids: true
+plugins:
+  - jekyll-seo-tag
+exclude:
+  - README.md
+  - PAGES.md
