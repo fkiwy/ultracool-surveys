@@ -60,11 +60,19 @@ The integration of observations across multiple wavelengths, surveys and epochs 
 
 ### Astronomical Surveys
 
-The project draws extensively on publicly available astronomical datasets, including the Two Micron All Sky Survey (2MASS), Wide-field Infrared Survey Explorer (WISE), VISTA Hemisphere Survey (VHS) and UKIRT Hemisphere Survey (UHS).
+#### Current research focus
 
-A particular focus is the exploitation of data from the **Euclid space telescope**, whose combination of deep optical and near-infrared imaging and slitless spectroscopy offers new opportunities for the discovery and characterization of faint ultracool dwarfs.
+- **[Euclid](https://irsa.ipac.caltech.edu/Missions/euclid.html)** — Near-infrared imaging and slitless spectroscopy underpin the project's searches for mid-to-late T dwarfs in Q1 and DR1-Foundation. Optical and near-infrared measurements support candidate selection, spectral classification and follow-up.
+- **[SPHEREx](https://irsa.ipac.caltech.edu/data/SPHEREx/docs/overview_qr.html)** — Low-resolution infrared spectroscopy provides complementary information on ultracool dwarf spectral energy distributions. The project is developing methods to extract and analyze these spectra through SPExPI.
 
-The project also seeks to exploit the complementary capabilities of next-generation astronomical facilities, including SPHEREx, the Vera C. Rubin Observatory and the Nancy Grace Roman Space Telescope. Together, these facilities offer unprecedented opportunities to extend the census of ultracool dwarfs, improve their characterization and explore previously inaccessible regions of observational parameter space.
+#### Supporting surveys
+
+Archival photometry from the Two Micron All Sky Survey (2MASS), Wide-field Infrared Survey Explorer (WISE), VISTA Hemisphere Survey (VHS) and UKIRT Hemisphere Survey (UHS), together with multi-epoch observations, supports color selection, cross-identification and proper-motion searches.
+
+#### Future research opportunities
+
+- **[Vera C. Rubin Observatory](https://rubinobservatory.org/for-scientists/data-products)** — Repeated optical imaging from the Legacy Survey of Space and Time (LSST) will complement infrared surveys with deep optical photometry, variability measurements and astrometry for detectable ultracool dwarfs. Opportunities will be pursued as suitable data become accessible.
+- **[Nancy Grace Roman Space Telescope](https://science.nasa.gov/mission/roman-space-telescope/wfi-technical/)** — Its wide-field near-infrared imaging and slitless spectroscopy offer potential for extending searches to fainter and more distant ultracool dwarfs once suitable survey data are available.
 
 ### Open Science and Research Resources
 
