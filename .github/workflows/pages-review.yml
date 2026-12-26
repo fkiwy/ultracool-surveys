@@ -1,0 +1,63 @@
+name: Check Jekyll site
+on:
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build with GitHub Pages Jekyll
+        uses: actions/jekyll-build-pages@v1
+        with:
+          source: ./
+          destination: ./_site
+      - name: Verify generated homepage
+        run: |
+          python - <<'PY'
+          from html.parser import HTMLParser
+          from pathlib import Path
+          class Page(HTMLParser):
+              def __init__(self):
+                  super().__init__()
+                  self.ids = set()
+                  self.links, self.images, self.styles, self.canonicals = [], [], [], []
+              def handle_starttag(self, tag, attrs):
+                  a = dict(attrs)
+                  if 'id' in a:
+                      self.ids.add(a['id'])
+                  if tag == 'a' and 'href' in a:
+                      self.links.append(a['href'])
+                  if tag == 'img' and 'src' in a:
+                      self.images.append(a['src'])
+                  if tag == 'link' and a.get('rel') == 'stylesheet':
+                      self.styles.append(a['href'])
+                  if tag == 'link' and a.get('rel') == 'canonical':
+                      self.canonicals.append(a['href'])
+          root = Path('_site')
+          html = (root / 'index.html').read_text(encoding='utf-8')
+          p = Page()
+          p.feed(html)
+          assert '{%' not in html, 'Unrendered Liquid'
+          assert 'About the Project' in html and 'Research Vision' in html
+          for href in p.links:
+              if href.startswith('#'):
+                  assert href[1:] in p.ids, f'Broken anchor: {href}'
+          prefix = '/ultracool-surveys/'
+          css = prefix + 'assets/css/style.css'
+          assert css in p.styles and (root / css.removeprefix(prefix)).is_file()
+          logo = 'assets/ultracool-surveys-primary.png'
+          assert any(src in (logo, prefix + logo) for src in p.images)
+          assert (root / logo).is_file()
+          assert 'https://fkiwy.github.io/ultracool-surveys/' in p.canonicals
+          print('Homepage, section anchors, assets and canonical URL verified.')
+          PY
+      - name: Upload review artifact (no deployment)
+        uses: actions/upload-artifact@v4
+        with:
+          name: ultracool-surveys-site
+          path: _site/
+          if-no-files-found: error
