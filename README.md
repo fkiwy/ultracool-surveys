@@ -8,6 +8,50 @@
 
 Ultracool dwarfs, encompassing the coolest low-mass stars and brown dwarfs, provide valuable insights into low-temperature atmospheres, stellar and substellar evolution, and the population of low-mass objects in the solar neighborhood. Their intrinsically low luminosities make them challenging to detect, particularly at optical wavelengths, leaving a significant population potentially undiscovered.
 
+### Research Highlights
+
+<div class="research-highlights">
+  <div class="research-highlight"><p class="highlight-number">34</p><p class="highlight-label">Previously unreported low-mass comoving systems</p><p class="highlight-source">NOIRLab Source Catalog · 2022</p></div>
+  <div class="research-highlight"><p class="highlight-number">15</p><p class="highlight-label">Mid-to-late T-dwarf candidates validated in Euclid Q1</p><p class="highlight-source">Euclid Q1 · 2026</p></div>
+  <div class="research-highlight"><p class="highlight-number">319</p><p class="highlight-label">Plausible T-dwarf candidates, including 38 promising late-T candidates</p><p class="highlight-source">Euclid DR1-Foundation · 2026 (preprint)</p></div>
+</div>
+
+### Selected Publications
+
+#### Euclid DR1-Foundation: a search for T dwarfs
+
+*Frank Kiwy (2026) · Preprint*
+
+Extending the Q1 search to the Euclid DR1-Foundation Wide and Deep surveys, this study identifies 399 unique retained sources, of which 319 are plausible T-dwarf candidates and 80 have inconclusive spectra. Among the plausible candidates, 87 have provisional T6–T9 classifications. The study highlights 38 promising late-T candidates, 21 of which have no previous brown-dwarf report identified in the literature and proper-motion searches. Spectral types, distances and candidate novelty remain subject to further verification.
+
+[Read the preprint and access the catalog on arXiv](https://arxiv.org/abs/2612.39478)
+
+<figure class="paper-figure">
+  <a href="assets/dr1-color-color.png"><img src="assets/dr1-color-color.png" alt="Near-infrared color–color diagram comparing Euclid Wide and Deep plausible T-dwarf candidates with reference ultracool dwarfs; promising late-T candidates are marked by red stars." loading="lazy"></a>
+  <figcaption>Near-infrared color–color diagram of the DR1 plausible candidates, with the original Q1 selection boundaries and a synthetic-photometry reference sample. Promising late-T candidates are highlighted. Source: Kiwy (2026), DR1 preprint.</figcaption>
+</figure>
+
+<figure class="paper-figure">
+  <a href="assets/dr1-late-t-spectra.png"><img src="assets/dr1-late-t-spectra.png" alt="Normalized Euclid NISP red-grism spectra for the first 19 highlighted late-T candidates, with Burgasser spectral templates and provisional classifications." loading="lazy"></a>
+  <figcaption>Euclid NISP red-grism spectral atlas (part 1 of 2): the first 19 of 38 promising late-T candidates, with comparison templates and provisional spectral types. Source: Kiwy (2026), DR1 preprint.</figcaption>
+</figure>
+
+#### Euclid Q1: a search for mid-to-late T dwarfs
+
+*Kiwy et al. (2026) · The Astronomical Journal, 171, 108*
+
+Using Euclid Q1 near-infrared photometry and slitless spectroscopy, the study validates 15 mid-to-late T-dwarf candidates, eight without a previously identified literature association. A refined selection reduces the initial sample from 38,845 to 11,302 sources while retaining all 15 candidates, establishing a foundation for subsequent Euclid searches.
+
+[Journal article](https://doi.org/10.3847/1538-3881/ae2fb7) · [arXiv](https://arxiv.org/abs/2512.17494)
+
+#### Discovery of 34 Low-mass Comoving Systems Using NOIRLab Source Catalog DR2
+
+*Kiwy et al. (2022) · The Astronomical Journal, 164, 3*
+
+The study identifies 34 previously unreported low-mass comoving systems with ultracool companions, including three systems with white dwarf primaries. Their projected separations range from 169 to 8,487 au, at distances of 43–261 pc. These systems provide targets for follow-up characterization and studies of low-mass companions.
+
+[Journal article](https://doi.org/10.3847/1538-3881/ac68e7) · [arXiv](https://arxiv.org/abs/2204.09739) · [VizieR catalog](https://vizier.cds.unistra.fr/viz-bin/VizieR?-source=J/AJ/164/3)
+
 ### Scientific Objectives
 
 The project aims to identify previously unrecognized ultracool dwarfs, with particular emphasis on late-T and Y dwarfs, and investigate their observational and physical properties. Its research combines complementary photometric, astrometric and spectroscopic measurements to identify candidates, constrain spectral types, estimate distances and investigate their atmospheric characteristics.
@@ -33,6 +77,16 @@ The Ultracool Surveys is committed to promoting accessible and reproducible astr
 - Tools for astronomical data retrieval, cross-matching and analysis
 
 Wherever possible, research resources are made publicly available to facilitate independent verification, support follow-up investigations and encourage collaboration within the astronomical community.
+
+### Research Software
+
+Open-source tools developed to support astronomical discovery, data exploration and reproducible analysis.
+
+- **[unTimely Catalog Explorer](https://github.com/fkiwy/unTimely_Catalog_explorer)** — Explore the unTimely WISE W1/W2 time-domain catalog, generate finder charts, epoch overlays, light curves and image blinks. [ASCL](https://ascl.net/2211.005)
+- **[Finder Charts](https://github.com/fkiwy/Finder_charts)** — Generate multi-survey, multi-band astronomical finder charts and WISE epoch image series for visual inspection. [ASCL](https://ascl.net/2210.004)
+- **[Euclid Tools](https://github.com/fkiwy/Euclid_tools)** — Retrieve and analyze Euclid Q1 and DR1-Foundation spectra, image cutouts and catalog data, including spectral-template comparisons.
+- **[SPExPI](https://github.com/fkiwy/spexpi)** — The SPHEREx Spectrum Extraction Pipeline extracts low-resolution spectra from calibrated images using aperture or PSF photometry, with diagnostic plots and template comparisons.
+- **[AstroToolBox](https://github.com/fkiwy/AstroToolBox)** — A Java application for astronomical catalog searches, cross-matching, visualization and photometric characterization, including SEDs, light curves and image blinking. [ASCL](https://ascl.net/2201.002)
 
 ### Research Vision
 
