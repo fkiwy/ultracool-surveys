@@ -86,7 +86,7 @@ jobs:
                   assert unquote(parsed.fragment) in p.ids, f'Broken anchor: {href}'
           
           assert p.styles == [prefix + 'assets/css/style.css']
-          assert p.icons == [prefix + 'assets/ultracool-surveys-github-512.png']
+          assert p.icons == [prefix + 'assets/ultracool-surveys-symbol.png']
           assert any(src in ('assets/ultracool-surveys-primary.png',
                              prefix + 'assets/ultracool-surveys-primary.png') for src in p.images)
           assert p.social_images, 'Missing social preview image'
