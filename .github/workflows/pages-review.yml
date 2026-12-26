@@ -18,42 +18,84 @@ jobs:
       - name: Verify generated homepage
         run: |
           python - <<'PY'
+          from collections import Counter
           from html.parser import HTMLParser
           from pathlib import Path
+          from urllib.parse import unquote, urljoin, urlsplit
+          
           class Page(HTMLParser):
               def __init__(self):
                   super().__init__()
-                  self.ids = set()
-                  self.links, self.images, self.styles, self.canonicals = [], [], [], []
+                  self.ids = Counter()
+                  self.links, self.images, self.styles, self.icons = [], [], [], []
+                  self.canonicals, self.social_images, self.headings = [], [], []
+          
               def handle_starttag(self, tag, attrs):
                   a = dict(attrs)
                   if 'id' in a:
-                      self.ids.add(a['id'])
+                      self.ids[a['id']] += 1
+                  if tag in ('h1', 'h2', 'h3', 'h4', 'h5', 'h6'):
+                      self.headings.append((int(tag[1]), a.get('id')))
                   if tag == 'a' and 'href' in a:
                       self.links.append(a['href'])
                   if tag == 'img' and 'src' in a:
                       self.images.append(a['src'])
-                  if tag == 'link' and a.get('rel') == 'stylesheet':
-                      self.styles.append(a['href'])
-                  if tag == 'link' and a.get('rel') == 'canonical':
-                      self.canonicals.append(a['href'])
-          root = Path('_site')
+                      assert a.get('alt', '').strip(), f'Missing image alt text: {a["src"]}'
+                  if tag == 'link':
+                      rel = a.get('rel', '').split()
+                      if 'stylesheet' in rel:
+                          self.styles.append(a['href'])
+                      if 'icon' in rel:
+                          self.icons.append(a['href'])
+                      if 'canonical' in rel:
+                          self.canonicals.append(a['href'])
+                  if tag == 'meta' and (a.get('property') == 'og:image' or a.get('name') == 'twitter:image'):
+                      self.social_images.append(a['content'])
+          
+          root = Path('_site').resolve()
           html = (root / 'index.html').read_text(encoding='utf-8')
           p = Page()
           p.feed(html)
           assert '{%' not in html, 'Unrendered Liquid'
-          assert 'About the Project' in html and 'Research Vision' in html
-          for href in p.links:
-              if href.startswith('#'):
-                  assert href[1:] in p.ids, f'Broken anchor: {href}'
-          prefix = '/ultracool-surveys/'
-          css = prefix + 'assets/css/style.css'
-          assert css in p.styles and (root / css.removeprefix(prefix)).is_file()
-          logo = 'assets/ultracool-surveys-primary.png'
-          assert any(src in (logo, prefix + logo) for src in p.images)
-          assert (root / logo).is_file()
-          assert 'https://fkiwy.github.io/ultracool-surveys/' in p.canonicals
-          print('Homepage, section anchors, assets and canonical URL verified.')
+          assert not any(n > 1 for n in p.ids.values()), 'Duplicate IDs'
+          assert p.headings and p.headings[0][0] == 1
+          assert sum(level == 1 for level, _ in p.headings) == 1
+          for (previous, _), (current, _) in zip(p.headings, p.headings[1:]):
+              assert current <= previous + 1, 'Skipped heading level'
+          assert [id_ for level, id_ in p.headings if level == 2] == [
+              'about-the-project', 'research-highlights', 'selected-publications',
+              'scientific-objectives', 'astronomical-surveys',
+              'open-science-and-research-resources', 'research-software', 'research-vision',
+          ], 'Unexpected main-section hierarchy'
+          
+          home = 'https://fkiwy.github.io/ultracool-surveys/'
+          prefix = urlsplit(home).path
+          assert p.canonicals == [home], 'Incorrect canonical URL'
+          def check_local(href):
+              parsed = urlsplit(urljoin(home, href))
+              if (parsed.scheme, parsed.netloc) != ('https', 'fkiwy.github.io'):
+                  return  # External URLs are outside the build-only offline check.
+              path = unquote(parsed.path)
+              assert path.startswith(prefix), f'Incorrect GitHub Pages base path: {href}'
+              target = (root / path[len(prefix):]).resolve()
+              assert target.is_relative_to(root), f'Path outside site: {href}'
+              if target.is_dir():
+                  target = target / 'index.html'
+              assert target.is_file(), f'Missing local asset or page: {href}'
+              if parsed.fragment and target == root / 'index.html':
+                  assert unquote(parsed.fragment) in p.ids, f'Broken anchor: {href}'
+          
+          assert p.styles == [prefix + 'assets/css/style.css']
+          assert p.icons == [prefix + 'assets/ultracool-surveys-github-512.png']
+          assert any(src in ('assets/ultracool-surveys-primary.png',
+                             prefix + 'assets/ultracool-surveys-primary.png') for src in p.images)
+          assert p.social_images, 'Missing social preview image'
+          for href in p.links + p.images + p.styles + p.icons + p.social_images + p.canonicals:
+              check_local(href)
+          for legacy_id in ('euclid-dr1-foundation-a-search-for-t-dwarfs',
+                            'euclid-q1-a-search-for-mid-to-late-t-dwarfs'):
+              assert legacy_id in p.ids, f'Missing existing publication anchor: {legacy_id}'
+          print('Homepage, heading hierarchy, anchors, local assets, favicon and canonical URL verified.')
           PY
       - name: Upload review artifact (no deployment)
         uses: actions/upload-artifact@v4
