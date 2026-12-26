@@ -60,6 +60,12 @@ The study identifies 34 previously unreported low-mass comoving systems with ult
 
 [Journal article](https://doi.org/10.3847/1538-3881/ac68e7) · [arXiv](https://arxiv.org/abs/2204.09739) · [VizieR catalog](https://vizier.cds.unistra.fr/viz-bin/VizieR?-source=J/AJ/164/3)
 
+#### Research in the Media
+
+**[NASA Science — Citizen Scientist Leads Discovery of 34 Ultracool Brown Dwarfs with Companions](https://science.nasa.gov/get-involved/citizen-science/citizen-scientist-leads-discovery-of-34-ultracool-browndwarfs-with-companions/)** · 20 July 2022
+
+NASA highlighted the discovery of 34 low-mass comoving systems through the Backyard Worlds: Planet 9 citizen science project and the use of the NOIRLab Source Catalog to identify ultracool companions.
+
 ### Scientific Objectives
 
 The project aims to identify previously unrecognized ultracool dwarfs, with particular emphasis on late-T and Y dwarfs, and investigate their observational and physical properties. Its research combines complementary photometric, astrometric and spectroscopic measurements to identify candidates, constrain spectral types, estimate distances and investigate their atmospheric characteristics.
