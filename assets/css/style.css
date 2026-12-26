@@ -66,24 +66,24 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-
   object-fit: contain;
   margin-inline: auto;
 }
-.project-content h2, .project-content h3, .project-content h4 {
+.project-content h2, .project-content h3 {
   font-family: var(--sans);
   color: var(--ink);
   line-height: 1.25;
   letter-spacing: -.025em;
   font-weight: 650;
 }
-.project-content h2 {
+.project-content h2#about-the-project {
   font-size: clamp(1.7rem, 3.5vw, 2.25rem);
   margin: 0 0 1.25rem;
 }
-.project-content h3 {
+.project-content h2:not(#about-the-project), .project-content h3#about-the-researcher {
   font-size: clamp(1.3rem, 2.5vw, 1.55rem);
   margin: 2.5rem 0 1rem;
   padding-top: 1.65rem;
   border-top: 1px solid var(--rule);
 }
-.project-content h4 { font-size: 1.1rem; margin: 1.75rem 0 .75rem; }
+.project-content h3:not(#about-the-researcher) { font-size: 1.1rem; margin: 1.75rem 0 .75rem; }
 .project-content p { margin: 0 0 1.15rem; }
 .project-content strong { font-weight: 700; }
 .project-content ul, .project-content ol { margin: 0 0 1.25rem; padding-left: 1.5rem; }
@@ -132,7 +132,7 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-
   .section-nav { gap: .1rem 1rem; }
   .project-content { padding-block: 2.1rem 2.8rem; }
   .project-content > p:first-child { padding-bottom: 1.6rem; margin-bottom: 1.8rem; }
-  .project-content h3 { margin-top: 2rem; padding-top: 1.3rem; }
+  .project-content h2:not(#about-the-project), .project-content h3#about-the-researcher { margin-top: 2rem; padding-top: 1.3rem; }
 }
 @media print {
   .site-header, .site-footer, .skip-link { display: none; }
